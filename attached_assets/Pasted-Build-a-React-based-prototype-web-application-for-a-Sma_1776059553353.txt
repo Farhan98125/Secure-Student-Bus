@@ -1,0 +1,130 @@
+Build a React-based prototype web application for a "Smart Public Transport Tracking System for Small Cities".
+
+UI Requirements:
+
+* Modern landing page similar to Rapido style
+* Top navigation bar (logo, About, Contact)
+* Center search section:
+
+  * Input: "From Location"
+  * Input: "To Location"
+  * Button: "Find Buses"
+
+Page 1: Home
+
+* Clean UI with map-like background
+* Inputs and button centered
+
+Page 2: Bus List
+
+* Show list of buses for selected route
+* Each bus card includes:
+
+  * Bus number
+  * Departure time
+  * Estimated arrival time
+* Add search/filter bar:
+
+  * Filter by time
+  * Filter by bus number
+
+Page 3: Bus Details
+
+* Show:
+
+  * Bus number
+  * Full route (list of stops)
+  * Estimated arrival time at each stop
+* Map integration using Leaflet:
+
+  * Draw route path
+  * Show moving bus marker
+  * Update location every 2–3 seconds (simulate GPS)
+
+Data Handling:
+
+* Use static JSON data for:
+
+  * Routes
+  * Bus schedules
+  * Coordinates of stops
+* Simulate real-time tracking using interval-based coordinate updates
+
+Extra Features:
+
+* Responsive UI
+* Smooth transitions between pages
+* Loading indicators
+
+IMPORTANT CONCEPT:
+
+* Mention in UI or comments:
+  "This system is designed to use passenger mobile GPS data for real-time tracking in low-infrastructure cities"
+
+Output:
+
+* Full working React project
+* All components included
+* Instructions to run locally (npm install, npm start)
+Build a React-based prototype web application for a "Smart Public Transport Tracking System for Small Cities".
+
+UI Requirements:
+
+* Modern landing page similar to Rapido style
+* Top navigation bar (logo, About, Contact)
+* Center search section:
+
+  * Input: "From Location"
+  * Input: "To Location"
+  * Button: "Find Buses"
+
+Page 1: Home
+
+* Clean UI with map-like background
+* Inputs and button centered
+
+Page 2: Bus List
+
+* Show list of buses for selected route
+* Each bus card includes:
+
+  * Bus number
+  * Departure time
+  * Estimated arrival time
+* Add search/filter bar:
+
+  * Filter by time
+  * Filter by bus number
+
+Page 3: Bus Details
+
+* Show:
+
+  * Bus number
+  * Full route (list of stops)
+  * Estimated arrival time at each stop
+* Map integration using Leaflet:
+
+  * Draw route path
+  * Show moving bus marker
+  * Update location every 2–3 seconds (simulate GPS)
+
+Data Handling:
+
+* Use static JSON data for:
+
+  * Routes
+  * Bus schedules
+  * Coordinates of stops
+* Simulate real-time tracking using interval-based coordinate updates
+
+Extra Features:
+
+* Responsive UI
+* Smooth transitions between pages
+* Loading indicators
+
+IMPORTANT CONCEPT:
+
+* Mention in UI or comments:
+  "This system is designed to use passenger mobile GPS data for real-time tracking in low-infrastructure cities

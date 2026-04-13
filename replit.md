@@ -1,8 +1,8 @@
-# SecurityRide - School Bus Tracking System
+# SecurityTransit / SecurityRide
 
 ## Overview
 
-SecurityRide is a smart school bus tracking system for schools. It helps administrators manage buses, students, and track pickup/dropoff events. Parents receive notifications when their children are picked up or dropped off, and can search for their children's bus status.
+The main website is now a React-based prototype for a Smart Public Transport Tracking System for Small Cities. It has a Rapido-style landing page, route search, bus listings, and Leaflet-based simulated live tracking. A separate School Section is available from the navbar for school bus pickup/dropoff and parent notification features.
 
 ## Stack
 
@@ -11,6 +11,7 @@ SecurityRide is a smart school bus tracking system for schools. It helps adminis
 - **Package manager**: pnpm
 - **TypeScript version**: 5.9
 - **Frontend**: React + Vite + Tailwind CSS
+- **Maps**: Leaflet + React Leaflet
 - **API framework**: Express 5
 - **Database**: PostgreSQL + Drizzle ORM
 - **Validation**: Zod (`zod/v4`), `drizzle-zod`
@@ -18,19 +19,31 @@ SecurityRide is a smart school bus tracking system for schools. It helps adminis
 - **Build**: esbuild (CJS bundle)
 - **Auth**: Session-based with express-session
 
-## Features
+## Main Public Transport Features
 
-- Landing page with School Bus Portal button in navbar
+- Top navbar with logo, About, Contact, and School Section
+- Home page with map-like background and centered route search
+- Inputs for From Location and To Location
+- Find Buses button with loading feedback
+- Bus List page showing bus cards with bus number, departure time, estimated arrival, duration, fare, and status
+- Filters by bus number and time
+- Bus Details page with full route stops and estimated arrival time at each stop
+- Leaflet map route path with moving bus marker updated every 2.5 seconds
+- UI concept note: “This system is designed to use passenger mobile GPS data for real-time tracking in low-infrastructure cities”
+
+## School Section Features
+
+- Navbar School Section button
+- School bus section explaining admin/parent flow
 - Login with role selection (Admin or Parent)
-- **Admin Portal**: Dashboard with stats, bus management, student management, pickup/dropoff tracking
-- **Parent Portal**: View children's bus status, notification feed, search children by name
-- Automatic notification to parents on pickup/dropoff events with time and location
+- Admin portal for bus/student management and pickup/dropoff tracking
+- Parent portal for children status and notifications
 
 ## Test Accounts
 
 - Admin: username `admin`, password `admin123`
-- Parent 1: username `parent1`, password `parent123` (Rahul Sharma - has 2 children)
-- Parent 2: username `parent2`, password `parent123` (Priya Patel - has 1 child)
+- Parent 1: username `parent1`, password `parent123`
+- Parent 2: username `parent2`, password `parent123`
 
 ## Key Commands
 
@@ -39,14 +52,3 @@ SecurityRide is a smart school bus tracking system for schools. It helps adminis
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
-
-## Database Tables
-
-- `users` — Admin and parent accounts
-- `buses` — Bus information (number, driver, route, capacity, status)
-- `bus_stops` — Stops along each bus route with coordinates
-- `students` — Student records linked to parents and buses
-- `trip_events` — Pickup/dropoff event log
-- `notifications` — Parent notification feed
-
-See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
