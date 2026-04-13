@@ -35,9 +35,12 @@ export default function AdminBusDetail() {
 
   const markPickup = useMarkPickup({
     mutation: {
-      onSuccess: () => {
+      onSuccess: (event) => {
         queryClient.invalidateQueries({ queryKey: getGetBusQueryKey(id) });
-        toast({ title: "Pickup recorded" });
+        toast({
+          title: "Pickup recorded",
+          description: `OTP notification sent to parent for ${event.studentName}. Time: ${new Date(event.timestamp).toLocaleTimeString()} · Place: ${event.location}`,
+        });
       }
     }
   });
@@ -147,7 +150,7 @@ export default function AdminBusDetail() {
                   {bus.currentStudentCount} / {bus.capacity} On Board
                 </Badge>
               </CardTitle>
-              <CardDescription>Mark student boarding and disembarking</CardDescription>
+              <CardDescription>Mark student boarding and disembarking. Pickup sends a Rapido-style OTP to the parent.</CardDescription>
             </CardHeader>
             <CardContent className="p-0">
               <Table>
@@ -180,7 +183,7 @@ export default function AdminBusDetail() {
                               disabled={markPickup.isPending || markDropoff.isPending}
                             >
                               <ShieldAlert className="h-4 w-4 mr-1" />
-                              Pickup
+                              Pickup + OTP
                             </Button>
                             <Button 
                               size="sm" 

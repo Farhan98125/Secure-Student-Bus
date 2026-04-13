@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { useListStudents, getListStudentsQueryKey, useListNotifications, getListNotificationsQueryKey, useGetUnreadCount, getGetUnreadCountQueryKey, useGetMe, getGetMeQueryKey } from "@workspace/api-client-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Search, Bell, ShieldCheck, MapPin, ChevronRight } from "lucide-react";
+import { Search, Bell, ShieldCheck, MapPin, ChevronRight, Bus, Clock, KeyRound } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -44,7 +44,7 @@ export default function ParentDashboard() {
       <header className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-primary tracking-tight">Parent Portal</h1>
-          <p className="text-muted-foreground mt-1">Welcome back, {me?.fullName}. Your children's safety is our priority.</p>
+          <p className="text-muted-foreground mt-1">Search your child name to confirm bus presence, pickup OTP, bus time, and arrival information.</p>
         </div>
         <div className="flex items-center gap-4">
           <div className="relative">
@@ -71,7 +71,7 @@ export default function ParentDashboard() {
         <div className="lg:col-span-2 space-y-6">
           <h2 className="text-xl font-semibold flex items-center gap-2 text-primary">
             <ShieldCheck className="h-5 w-5 text-accent" />
-            Your Children
+            Search Child Confirmation
           </h2>
           
           {loadingStudents ? (
@@ -113,6 +113,16 @@ export default function ParentDashboard() {
                           <span className="truncate">{student.stopName}</span>
                         </div>
                       </div>
+                      <div className="mt-4 grid grid-cols-2 gap-2 text-xs font-semibold text-muted-foreground">
+                        <div className="rounded-lg bg-muted/40 p-2">
+                          <Clock className="mb-1 h-3.5 w-3.5" />
+                          Bus time: 7:30 AM
+                        </div>
+                        <div className="rounded-lg bg-muted/40 p-2">
+                          <MapPin className="mb-1 h-3.5 w-3.5" />
+                          Arrival: 2:15 PM
+                        </div>
+                      </div>
                     </CardContent>
                   </Card>
                 </Link>
@@ -124,7 +134,7 @@ export default function ParentDashboard() {
         <div className="lg:col-span-1 space-y-6">
           <h2 className="text-xl font-semibold flex items-center gap-2 text-primary">
             <Bell className="h-5 w-5 text-muted-foreground" />
-            Recent Notifications
+            OTP Notifications
           </h2>
           
           <Card className="border-border shadow-sm">
@@ -138,7 +148,7 @@ export default function ParentDashboard() {
                   <div key={note.id} className={`p-4 flex gap-3 ${!note.read ? 'bg-primary/5' : ''}`}>
                     <div className="shrink-0 mt-0.5">
                       {note.eventType === 'pickup' ? (
-                        <div className="h-2 w-2 mt-1.5 rounded-full bg-accent animate-pulse" />
+                        <KeyRound className="h-4 w-4 text-accent" />
                       ) : (
                         <div className="h-2 w-2 mt-1.5 rounded-full bg-primary" />
                       )}

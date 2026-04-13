@@ -124,6 +124,7 @@ router.post("/buses/:busId/pickup", async (req, res): Promise<void> => {
   }
 
   const now = new Date();
+  const otp = Math.floor(1000 + Math.random() * 9000).toString();
 
   const [event] = await db
     .insert(tripEventsTable)
@@ -139,7 +140,7 @@ router.post("/buses/:busId/pickup", async (req, res): Promise<void> => {
   await db.insert(notificationsTable).values({
     parentId: student.parentId,
     studentName: student.name,
-    message: `Your child ${student.name} has been picked up from ${body.data.location} at ${now.toLocaleTimeString()}`,
+    message: `OTP ${otp}: Your child ${student.name} has been picked up from ${body.data.location} at ${now.toLocaleTimeString()}. Use this OTP like Rapido-style confirmation for this trip.`,
     eventType: "pickup",
     timestamp: now,
   });
@@ -196,7 +197,7 @@ router.post("/buses/:busId/dropoff", async (req, res): Promise<void> => {
   await db.insert(notificationsTable).values({
     parentId: student.parentId,
     studentName: student.name,
-    message: `Your child ${student.name} has been dropped off at ${body.data.location} at ${now.toLocaleTimeString()}`,
+    message: `Your child ${student.name} has arrived and was dropped off at ${body.data.location} at ${now.toLocaleTimeString()}. Please reach the stop on time for pickup.`,
     eventType: "dropoff",
     timestamp: now,
   });

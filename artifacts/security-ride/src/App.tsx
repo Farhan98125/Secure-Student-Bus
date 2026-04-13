@@ -64,6 +64,41 @@ const buses: PublicBus[] = [
     ],
   },
   {
+    id: "city-118",
+    busNumber: "CITY-118",
+    from: "Green Park",
+    to: "Connaught Place",
+    departure: "08:45 AM",
+    arrival: "09:38 AM",
+    duration: "53 min",
+    fare: "₹25",
+    status: "On Time",
+    stops: [
+      { name: "Green Park", time: "08:45 AM", coordinates: [28.5594, 77.2066] },
+      { name: "Hauz Khas", time: "08:56 AM", coordinates: [28.5494, 77.2001] },
+      { name: "AIIMS", time: "09:09 AM", coordinates: [28.5672, 77.21] },
+      { name: "INA Market", time: "09:20 AM", coordinates: [28.5756, 77.2089] },
+      { name: "Connaught Place", time: "09:38 AM", coordinates: [28.6315, 77.2167] },
+    ],
+  },
+  {
+    id: "express-77",
+    busNumber: "EXPRESS-77",
+    from: "AIIMS",
+    to: "Connaught Place",
+    departure: "09:25 AM",
+    arrival: "09:58 AM",
+    duration: "33 min",
+    fare: "₹30",
+    status: "Fast Route",
+    stops: [
+      { name: "AIIMS", time: "09:25 AM", coordinates: [28.5672, 77.21] },
+      { name: "INA Market", time: "09:34 AM", coordinates: [28.5756, 77.2089] },
+      { name: "India Gate", time: "09:47 AM", coordinates: [28.6129, 77.2295] },
+      { name: "Connaught Place", time: "09:58 AM", coordinates: [28.6315, 77.2167] },
+    ],
+  },
+  {
     id: "city-204",
     busNumber: "CITY-204",
     from: "Dwarka",
@@ -231,14 +266,20 @@ function BusList() {
   const [, setLocation] = useLocation();
   const [busFilter, setBusFilter] = useState("");
   const [timeFilter, setTimeFilter] = useState("");
-  const [loading, setLoading] = useState(false);
   const params = new URLSearchParams(window.location.search);
   const from = params.get("from")?.toLowerCase() || "";
   const to = params.get("to")?.toLowerCase() || "";
 
   const visibleBuses = useMemo(() => {
     return buses.filter((bus) => {
-      const routeMatch = (!from || bus.from.toLowerCase().includes(from) || bus.stops.some((s) => s.name.toLowerCase().includes(from))) && (!to || bus.to.toLowerCase().includes(to) || bus.stops.some((s) => s.name.toLowerCase().includes(to)));
+      const stopNames = bus.stops.map((stop) => stop.name.toLowerCase());
+      const fromIndex = from
+        ? stopNames.findIndex((name) => name.includes(from) || from.includes(name))
+        : 0;
+      const toIndex = to
+        ? stopNames.findIndex((name) => name.includes(to) || to.includes(name))
+        : stopNames.length - 1;
+      const routeMatch = fromIndex !== -1 && toIndex !== -1 && fromIndex < toIndex;
       const busMatch = !busFilter || bus.busNumber.toLowerCase().includes(busFilter.toLowerCase());
       const timeMatch = !timeFilter || bus.departure.toLowerCase().includes(timeFilter.toLowerCase()) || bus.arrival.toLowerCase().includes(timeFilter.toLowerCase());
       return routeMatch && busMatch && timeMatch;
@@ -253,7 +294,14 @@ function BusList() {
           <div>
             <p className="font-bold text-yellow-300">Available buses</p>
             <h1 className="mt-2 text-4xl font-black">Choose your ride</h1>
-            <p className="mt-3 text-slate-300">Showing buses for your selected route. Filter by bus number or time.</p>
+            <p className="mt-3 text-slate-300">
+              Showing all public buses present on this route. Filter by bus number or time.
+            </p>
+            {(from || to) && (
+              <p className="mt-2 text-sm font-bold text-yellow-200">
+                Route search: {params.get("from") || "Any start"} to {params.get("to") || "Any destination"}
+              </p>
+            )}
           </div>
           <button onClick={() => setLocation("/")} className="rounded-full bg-yellow-400 px-5 py-3 font-black text-slate-950">Change Route</button>
         </div>
@@ -261,33 +309,30 @@ function BusList() {
           <input value={busFilter} onChange={(e) => setBusFilter(e.target.value)} placeholder="Filter by bus number" className="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4 font-semibold outline-none focus:border-yellow-400" />
           <input value={timeFilter} onChange={(e) => setTimeFilter(e.target.value)} placeholder="Filter by time" className="rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4 font-semibold outline-none focus:border-yellow-400" />
         </div>
-        {loading ? (
-          <div className="flex h-64 items-center justify-center rounded-[2rem] bg-white"><div className="h-12 w-12 animate-spin rounded-full border-4 border-slate-200 border-t-yellow-400" /></div>
-        ) : (
-          <div className="grid gap-5">
-            {visibleBuses.length === 0 && <div className="rounded-[2rem] bg-white p-10 text-center font-bold text-slate-600">No buses found. Try another route or clear filters.</div>}
-            {visibleBuses.map((bus) => (
-              <article key={bus.id} className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-lg shadow-slate-900/5 transition hover:-translate-y-1 hover:shadow-xl">
-                <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-3">
-                      <h2 className="text-2xl font-black text-slate-950">{bus.busNumber}</h2>
-                      <span className="rounded-full bg-green-100 px-3 py-1 text-sm font-bold text-green-700">{bus.status}</span>
-                      <span className="rounded-full bg-yellow-100 px-3 py-1 text-sm font-bold text-yellow-700">{bus.fare}</span>
-                    </div>
-                    <p className="mt-3 text-lg font-bold text-slate-700">{bus.from} to {bus.to}</p>
-                    <div className="mt-5 grid gap-3 text-sm font-semibold text-slate-600 sm:grid-cols-3">
-                      <span className="rounded-2xl bg-slate-50 p-4">Departure: <b className="text-slate-950">{bus.departure}</b></span>
-                      <span className="rounded-2xl bg-slate-50 p-4">Arrival: <b className="text-slate-950">{bus.arrival}</b></span>
-                      <span className="rounded-2xl bg-slate-50 p-4">Duration: <b className="text-slate-950">{bus.duration}</b></span>
-                    </div>
+        <div className="grid gap-5">
+          {visibleBuses.length === 0 && <div className="rounded-[2rem] bg-white p-10 text-center font-bold text-slate-600">No buses found. Try another route or clear filters.</div>}
+          {visibleBuses.map((bus) => (
+            <article key={bus.id} className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-lg shadow-slate-900/5 transition hover:-translate-y-1 hover:shadow-xl">
+              <div className="grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+                <div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h2 className="text-2xl font-black text-slate-950">{bus.busNumber}</h2>
+                    <span className="rounded-full bg-green-100 px-3 py-1 text-sm font-bold text-green-700">{bus.status}</span>
+                    <span className="rounded-full bg-yellow-100 px-3 py-1 text-sm font-bold text-yellow-700">{bus.fare}</span>
                   </div>
-                  <button onClick={() => setLocation(`/bus/${bus.id}`)} className="rounded-2xl bg-slate-950 px-6 py-4 font-black text-white hover:bg-yellow-400 hover:text-slate-950">View Details</button>
+                  <p className="mt-3 text-lg font-bold text-slate-700">{bus.from} to {bus.to}</p>
+                  <div className="mt-5 grid gap-3 text-sm font-semibold text-slate-600 sm:grid-cols-4">
+                    <span className="rounded-2xl bg-slate-50 p-4">Departure: <b className="text-slate-950">{bus.departure}</b></span>
+                    <span className="rounded-2xl bg-slate-50 p-4">Arrival: <b className="text-slate-950">{bus.arrival}</b></span>
+                    <span className="rounded-2xl bg-slate-50 p-4">Duration: <b className="text-slate-950">{bus.duration}</b></span>
+                    <span className="rounded-2xl bg-slate-50 p-4">Stops: <b className="text-slate-950">{bus.stops.length}</b></span>
+                  </div>
                 </div>
-              </article>
-            ))}
-          </div>
-        )}
+                <button onClick={() => setLocation(`/bus/${bus.id}`)} className="rounded-2xl bg-slate-950 px-6 py-4 font-black text-white hover:bg-yellow-400 hover:text-slate-950">View Live Location</button>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
     </main>
   );
@@ -306,6 +351,7 @@ function BusDetails({ params }: { params: { busId: string } }) {
   }, [bus.stops.length]);
 
   const currentStop = bus.stops[markerIndex];
+  const nextStop = bus.stops[Math.min(markerIndex + 1, bus.stops.length - 1)];
 
   return (
     <main className="min-h-screen bg-slate-50">
@@ -314,7 +360,12 @@ function BusDetails({ params }: { params: { busId: string } }) {
         <div className="mb-8 rounded-[2rem] bg-slate-950 p-8 text-white">
           <p className="font-bold text-yellow-300">Live route details</p>
           <h1 className="mt-2 text-4xl font-black">{bus.busNumber}</h1>
-          <p className="mt-3 text-slate-300">{bus.from} to {bus.to} · Estimated arrival {bus.arrival}</p>
+          <p className="mt-3 text-slate-300">{bus.from} to {bus.to} · Final estimated arrival {bus.arrival}</p>
+          <div className="mt-5 grid gap-3 text-sm font-bold md:grid-cols-3">
+            <span className="rounded-2xl bg-white/10 p-4 text-yellow-200">Live location: {currentStop.name}</span>
+            <span className="rounded-2xl bg-white/10 p-4 text-yellow-200">Next stop: {nextStop.name}</span>
+            <span className="rounded-2xl bg-white/10 p-4 text-yellow-200">ETA there: {nextStop.time}</span>
+          </div>
         </div>
         <div className="grid gap-7 lg:grid-cols-[0.85fr_1.15fr]">
           <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-lg shadow-slate-900/5">
@@ -337,7 +388,7 @@ function BusDetails({ params }: { params: { busId: string } }) {
                 <h2 className="text-2xl font-black text-slate-950">Leaflet live map</h2>
                 <p className="text-sm font-semibold text-slate-500">Moving bus marker updates every 2.5 seconds</p>
               </div>
-              <span className="rounded-full bg-green-100 px-3 py-1 text-sm font-bold text-green-700">At {currentStop.name}</span>
+              <span className="rounded-full bg-green-100 px-3 py-1 text-sm font-bold text-green-700">Live: {currentStop.name}</span>
             </div>
             <div className="h-[560px]">
               <MapContainer center={route[0]} zoom={12} scrollWheelZoom className="h-full w-full">
@@ -367,15 +418,15 @@ function SchoolSection() {
       <section className="mx-auto grid max-w-7xl gap-8 px-5 py-14 lg:grid-cols-[1fr_0.9fr] lg:items-center">
         <div className="rounded-[2.5rem] bg-slate-950 p-10 text-white shadow-2xl shadow-slate-900/20">
           <p className="mb-4 inline-flex rounded-full bg-yellow-400 px-4 py-2 text-sm font-black text-slate-950">School Section</p>
-          <h1 className="text-5xl font-black leading-tight">Secure school bus pickup and drop tracking.</h1>
-          <p className="mt-5 text-lg leading-8 text-slate-300">This section is for school admins and parents. Admin can mark pickup and dropoff, and parents can check whether their child is currently present in the bus.</p>
+          <h1 className="text-5xl font-black leading-tight">Rapido-style school bus OTP tracking.</h1>
+          <p className="mt-5 text-lg leading-8 text-slate-300">When the school bus picks a child, an OTP-style notification is sent to the parent with pickup time and place. Parents can search their child name to confirm bus presence, route, pickup time, and expected arrival.</p>
           <Link href="/login" className="mt-8 inline-flex items-center gap-3 rounded-2xl bg-yellow-400 px-6 py-4 font-black text-slate-950 hover:bg-yellow-300">Login as Admin or Parent <ArrowRight className="h-5 w-5" /></Link>
         </div>
         <div className="grid gap-5">
           <div className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-lg shadow-slate-900/5">
             <ShieldCheck className="mb-4 h-10 w-10 text-yellow-600" />
             <h2 className="text-2xl font-black text-slate-950">Parent confirmation</h2>
-            <p className="mt-3 leading-7 text-slate-600">Parents can search their child name and see pickup time, dropoff time, location, and current bus presence.</p>
+            <p className="mt-3 leading-7 text-slate-600">Parents can search their child name and see pickup time, pickup place, OTP notification, current bus presence, bus time, and expected arrival time.</p>
           </div>
           <div className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-lg shadow-slate-900/5">
             <School className="mb-4 h-10 w-10 text-yellow-600" />
