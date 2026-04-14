@@ -1,7 +1,7 @@
 import { Link } from "wouter";
 import { useListStudents, getListStudentsQueryKey, useListNotifications, getListNotificationsQueryKey, useGetUnreadCount, getGetUnreadCountQueryKey, useGetMe, getGetMeQueryKey } from "@workspace/api-client-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Search, Bell, ShieldCheck, MapPin, ChevronRight, Bus, Clock, KeyRound } from "lucide-react";
+import { Search, Bell, ShieldCheck, MapPin, ChevronRight, Bus, Clock, KeyRound, Building2, Phone, UserCheck } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -44,7 +44,7 @@ export default function ParentDashboard() {
       <header className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-primary tracking-tight">Parent Portal</h1>
-          <p className="text-muted-foreground mt-1">Search your child name to confirm bus presence, pickup OTP, bus time, and arrival information.</p>
+          <p className="text-muted-foreground mt-1">Security Public School transport portal. Search your child name to confirm bus presence, pickup OTP, bus time, and arrival information.</p>
         </div>
         <div className="flex items-center gap-4">
           <div className="relative">
@@ -132,6 +132,28 @@ export default function ParentDashboard() {
         </div>
 
         <div className="lg:col-span-1 space-y-6">
+          <Card className="border-border shadow-sm bg-primary text-primary-foreground">
+            <CardContent className="p-5">
+              <div className="flex items-start gap-3">
+                <Building2 className="h-8 w-8 text-accent shrink-0" />
+                <div>
+                  <h2 className="text-xl font-bold">Security Public School</h2>
+                  <p className="mt-1 text-sm text-primary-foreground/70">Sector 12, Green Park Extension</p>
+                </div>
+              </div>
+              <div className="mt-4 grid gap-3 text-sm font-medium">
+                <div className="rounded-xl bg-white/10 p-3">
+                  <Phone className="mb-1 h-4 w-4 text-accent" />
+                  Transport helpline: +91 98765 43210
+                </div>
+                <div className="rounded-xl bg-white/10 p-3">
+                  <UserCheck className="mb-1 h-4 w-4 text-accent" />
+                  Transport Head: Arvind Menon
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
           <h2 className="text-xl font-semibold flex items-center gap-2 text-primary">
             <Bell className="h-5 w-5 text-muted-foreground" />
             OTP Notifications

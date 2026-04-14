@@ -1,6 +1,6 @@
 import { useGetDashboardSummary, getGetDashboardSummaryQueryKey, useGetRecentActivity, getGetRecentActivityQueryKey } from "@workspace/api-client-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Bus, Users, Activity, CheckCircle2, ShieldAlert } from "lucide-react";
+import { Bus, Users, Activity, CheckCircle2, ShieldAlert, Building2, Phone, MapPin, UserCheck, ClipboardCheck } from "lucide-react";
 import { format } from "date-fns";
 
 export default function AdminDashboard() {
@@ -26,6 +26,39 @@ export default function AdminDashboard() {
         <h1 className="text-3xl font-bold text-primary">Admin Dashboard</h1>
         <p className="text-muted-foreground">Overview of today's transportation status.</p>
       </div>
+
+      <Card className="border-border shadow-sm bg-primary text-primary-foreground overflow-hidden">
+        <CardContent className="p-6">
+          <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+            <div>
+              <div className="flex items-center gap-3">
+                <Building2 className="h-8 w-8 text-accent" />
+                <div>
+                  <p className="text-sm font-semibold text-primary-foreground/70">School transport command center</p>
+                  <h2 className="text-3xl font-bold">Security Public School</h2>
+                </div>
+              </div>
+              <div className="mt-5 grid gap-3 text-sm font-medium md:grid-cols-3">
+                <span className="rounded-xl bg-white/10 p-3"><MapPin className="mb-1 h-4 w-4 text-accent" />Sector 12, Green Park Extension</span>
+                <span className="rounded-xl bg-white/10 p-3"><Phone className="mb-1 h-4 w-4 text-accent" />Helpline: +91 98765 43210</span>
+                <span className="rounded-xl bg-white/10 p-3"><UserCheck className="mb-1 h-4 w-4 text-accent" />Transport Head: Arvind Menon</span>
+              </div>
+            </div>
+            <div className="rounded-2xl bg-white/10 p-5">
+              <div className="flex items-center gap-2 text-accent">
+                <ClipboardCheck className="h-5 w-5" />
+                <p className="font-semibold">Today checklist</p>
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-3 text-sm font-medium">
+                <span>GPS active</span>
+                <span>OTP active</span>
+                <span>Drivers verified</span>
+                <span>Routes loaded</span>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
         <Card className="border-border shadow-sm">

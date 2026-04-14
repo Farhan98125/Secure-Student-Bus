@@ -3,7 +3,7 @@ import { useGetStudent, getGetStudentQueryKey, useGetStudentStatus, getGetStuden
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ChevronLeft, MapPin, Clock, ShieldCheck, Bus, History } from "lucide-react";
+import { ChevronLeft, MapPin, Clock, ShieldCheck, Bus, History, Building2, Phone, UserCheck, IdCard } from "lucide-react";
 import { format } from "date-fns";
 
 export default function ParentChildDetail() {
@@ -63,12 +63,12 @@ export default function ParentChildDetail() {
   };
 
   const display = getStatusDisplay();
-  const busTimes: Record<string, { pickup: string; arrival: string; route: string }> = {
-    "BUS-101": { pickup: "7:30 AM", arrival: "2:15 PM", route: "Green Park - Connaught Place" },
-    "BUS-102": { pickup: "7:45 AM", arrival: "2:30 PM", route: "Dwarka - Rajiv Chowk" },
-    "BUS-103": { pickup: "8:00 AM", arrival: "2:45 PM", route: "Lajpat Nagar - India Gate" },
+  const busTimes: Record<string, { pickup: string; arrival: string; route: string; driver: string; phone: string; helper: string; vehicle: string; gate: string }> = {
+    "BUS-101": { pickup: "7:30 AM", arrival: "2:15 PM", route: "North Green Route", driver: "Ramesh Kumar", phone: "+91 90000 10101", helper: "Sunita Devi", vehicle: "DL 01 SC 2101", gate: "School Gate A" },
+    "BUS-102": { pickup: "7:45 AM", arrival: "2:30 PM", route: "West Dwarka Route", driver: "Imran Khan", phone: "+91 90000 10202", helper: "Meena Joshi", vehicle: "DL 02 SC 4488", gate: "School Gate B" },
+    "BUS-103": { pickup: "8:00 AM", arrival: "2:45 PM", route: "Central Heritage Route", driver: "Suresh Yadav", phone: "+91 90000 10303", helper: "Kavita Rao", vehicle: "DL 03 SC 7788", gate: "School Gate C" },
   };
-  const busTime = busTimes[student.busNumber] || { pickup: "7:45 AM", arrival: "2:30 PM", route: student.busNumber };
+  const busTime = busTimes[student.busNumber] || { pickup: "7:45 AM", arrival: "2:30 PM", route: student.busNumber, driver: "Assigned Driver", phone: "+91 98765 43210", helper: "Assigned Helper", vehicle: student.busNumber, gate: "Main School Gate" };
 
   return (
     <div className="p-4 md:p-8 max-w-4xl mx-auto space-y-8">
@@ -80,9 +80,32 @@ export default function ParentChildDetail() {
         </Button>
         <div>
           <h1 className="text-3xl font-bold text-primary tracking-tight">{student.name}</h1>
-          <p className="text-muted-foreground">{student.grade} • Route {student.busNumber}</p>
+          <p className="text-muted-foreground">Security Public School • {student.grade} • Route {student.busNumber}</p>
         </div>
       </div>
+
+      <Card className="border-border shadow-sm bg-primary text-primary-foreground">
+        <CardContent className="p-5">
+          <div className="grid gap-4 md:grid-cols-4">
+            <div className="flex items-start gap-3 md:col-span-2">
+              <Building2 className="h-7 w-7 text-accent shrink-0" />
+              <div>
+                <p className="text-sm text-primary-foreground/70">School</p>
+                <p className="text-xl font-bold">Security Public School</p>
+                <p className="text-sm text-primary-foreground/70">Sector 12, Green Park Extension</p>
+              </div>
+            </div>
+            <div>
+              <p className="text-sm text-primary-foreground/70">Transport helpline</p>
+              <p className="font-bold"><Phone className="mr-1 inline h-4 w-4 text-accent" />+91 98765 43210</p>
+            </div>
+            <div>
+              <p className="text-sm text-primary-foreground/70">Drop gate</p>
+              <p className="font-bold"><MapPin className="mr-1 inline h-4 w-4 text-accent" />{busTime.gate}</p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <Card className={`border-2 shadow-md ${display.border} overflow-hidden relative`}>
@@ -129,6 +152,27 @@ export default function ParentChildDetail() {
                   </div>
                 </div>
                 <p className="text-xs text-muted-foreground">Route: {busTime.route}</p>
+              </div>
+              <div className="grid grid-cols-1 gap-3 rounded-lg border border-border bg-card p-4">
+                <p className="text-sm font-medium text-muted-foreground">Driver and vehicle details</p>
+                <div className="grid grid-cols-2 gap-3 text-sm">
+                  <div>
+                    <p className="text-muted-foreground">Driver</p>
+                    <p className="font-bold text-primary"><UserCheck className="mr-1 inline h-4 w-4" />{busTime.driver}</p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground">Helper</p>
+                    <p className="font-bold text-primary">{busTime.helper}</p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground">Driver phone</p>
+                    <p className="font-bold text-primary"><Phone className="mr-1 inline h-4 w-4" />{busTime.phone}</p>
+                  </div>
+                  <div>
+                    <p className="text-muted-foreground">Vehicle</p>
+                    <p className="font-bold text-primary"><IdCard className="mr-1 inline h-4 w-4" />{busTime.vehicle}</p>
+                  </div>
+                </div>
               </div>
             </div>
           </CardContent>

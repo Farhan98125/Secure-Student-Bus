@@ -3,7 +3,7 @@ import { Switch, Route, Router as WouterRouter, Link, useLocation } from "wouter
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MapContainer, TileLayer, Polyline, CircleMarker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-import { ArrowRight, Bell, Bus, Clock, Contact, KeyRound, LocateFixed, MapPin, Route as RouteIcon, School, Search, ShieldCheck, UserCheck } from "lucide-react";
+import { ArrowRight, Bell, Building2, Bus, CalendarDays, ClipboardCheck, Clock, Contact, Gauge, KeyRound, LocateFixed, MapPin, Navigation, Phone, Route as RouteIcon, School, Search, ShieldCheck, UserCheck } from "lucide-react";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Login from "@/pages/login";
@@ -167,6 +167,10 @@ const schoolChildren = [
     arrivalTime: "8:10 AM",
     returnTime: "2:15 PM",
     status: "Waiting for pickup",
+    route: "North Green Route",
+    driver: "Ramesh Kumar",
+    helper: "Sunita Devi",
+    vehicle: "DL 01 SC 2101",
   },
   {
     id: 2,
@@ -180,6 +184,10 @@ const schoolChildren = [
     arrivalTime: "8:10 AM",
     returnTime: "2:15 PM",
     status: "Waiting for pickup",
+    route: "North Green Route",
+    driver: "Ramesh Kumar",
+    helper: "Sunita Devi",
+    vehicle: "DL 01 SC 2101",
   },
   {
     id: 3,
@@ -193,6 +201,50 @@ const schoolChildren = [
     arrivalTime: "8:25 AM",
     returnTime: "2:30 PM",
     status: "Waiting for pickup",
+    route: "West Dwarka Route",
+    driver: "Imran Khan",
+    helper: "Meena Joshi",
+    vehicle: "DL 02 SC 4488",
+  },
+];
+
+const schoolProfile = {
+  name: "Security Public School",
+  address: "Sector 12, Green Park Extension, New Delhi",
+  transportOffice: "Transport Office: Gate 2",
+  helpline: "+91 98765 43210",
+  principal: "Dr. Meera Nair",
+  transportHead: "Arvind Menon",
+  shift: "Morning shift: 7:30 AM to 2:30 PM",
+};
+
+const schoolRoutes = [
+  {
+    name: "North Green Route",
+    busNumber: "BUS-101",
+    driver: "Ramesh Kumar",
+    phone: "+91 90000 10101",
+    stops: "Green Park, AIIMS, INA Market, School Gate A",
+    children: 2,
+    eta: "8:10 AM",
+  },
+  {
+    name: "West Dwarka Route",
+    busNumber: "BUS-102",
+    driver: "Imran Khan",
+    phone: "+91 90000 10202",
+    stops: "Dwarka Sec-21, Janakpuri, Rajouri Garden, School Gate B",
+    children: 1,
+    eta: "8:25 AM",
+  },
+  {
+    name: "Central Heritage Route",
+    busNumber: "BUS-103",
+    driver: "Suresh Yadav",
+    phone: "+91 90000 10303",
+    stops: "Lajpat Nagar, Nizamuddin, India Gate, School Gate C",
+    children: 0,
+    eta: "8:40 AM",
   },
 ];
 
@@ -485,20 +537,70 @@ function SchoolSection() {
       <section className="mx-auto grid max-w-7xl gap-8 px-5 py-14 lg:grid-cols-[1fr_0.9fr] lg:items-center">
         <div className="rounded-[2.5rem] bg-slate-950 p-10 text-white shadow-2xl shadow-slate-900/20">
           <p className="mb-4 inline-flex rounded-full bg-yellow-400 px-4 py-2 text-sm font-black text-slate-950">School Section</p>
-          <h1 className="text-5xl font-black leading-tight">Rapido-style school bus OTP tracking.</h1>
-          <p className="mt-5 text-lg leading-8 text-slate-300">When the school bus picks a child, an OTP-style notification is sent to the parent with pickup time and place. Parents can search their child name to confirm bus presence, route, pickup time, and expected arrival.</p>
+          <h1 className="text-5xl font-black leading-tight">{schoolProfile.name} transport tracking.</h1>
+          <p className="mt-5 text-lg leading-8 text-slate-300">Rapido-style school bus OTP tracking with school details, route timing, driver contacts, parent confirmation, and transport office helpline.</p>
+          <div className="mt-6 grid gap-3 text-sm font-bold text-slate-200 sm:grid-cols-2">
+            <span className="rounded-2xl bg-white/10 p-3"><MapPin className="mb-1 h-4 w-4 text-yellow-300" />{schoolProfile.address}</span>
+            <span className="rounded-2xl bg-white/10 p-3"><Phone className="mb-1 h-4 w-4 text-yellow-300" />{schoolProfile.helpline}</span>
+          </div>
           <Link href="/login" className="mt-8 inline-flex items-center gap-3 rounded-2xl bg-yellow-400 px-6 py-4 font-black text-slate-950 hover:bg-yellow-300">Login as Admin or Parent <ArrowRight className="h-5 w-5" /></Link>
         </div>
         <div className="grid gap-5">
           <div className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-lg shadow-slate-900/5">
-            <ShieldCheck className="mb-4 h-10 w-10 text-yellow-600" />
-            <h2 className="text-2xl font-black text-slate-950">Parent confirmation</h2>
-            <p className="mt-3 leading-7 text-slate-600">Parents can search their child name and see pickup time, pickup place, OTP notification, current bus presence, bus time, and expected arrival time.</p>
+            <Building2 className="mb-4 h-10 w-10 text-yellow-600" />
+            <h2 className="text-2xl font-black text-slate-950">School information</h2>
+            <p className="mt-3 leading-7 text-slate-600">{schoolProfile.transportOffice} · Transport Head: {schoolProfile.transportHead} · {schoolProfile.shift}</p>
           </div>
           <div className="rounded-[2rem] border border-slate-200 bg-white p-7 shadow-lg shadow-slate-900/5">
-            <School className="mb-4 h-10 w-10 text-yellow-600" />
-            <h2 className="text-2xl font-black text-slate-950">Admin control</h2>
-            <p className="mt-3 leading-7 text-slate-600">Admins can manage students and buses, then notify parents when a child is picked up or left at the destination.</p>
+            <ShieldCheck className="mb-4 h-10 w-10 text-yellow-600" />
+            <h2 className="text-2xl font-black text-slate-950">Parent and admin control</h2>
+            <p className="mt-3 leading-7 text-slate-600">Admins send pickup OTPs. Parents search their child name to see bus presence, route, driver, pickup stop, drop gate, and expected arrival.</p>
+          </div>
+        </div>
+      </section>
+      <section className="mx-auto max-w-7xl px-5 pb-10">
+        <div className="grid gap-5 md:grid-cols-4">
+          {[
+            { icon: <Bus className="h-6 w-6" />, label: "Active school buses", value: "3" },
+            { icon: <UserCheck className="h-6 w-6" />, label: "Registered students", value: String(schoolChildren.length) },
+            { icon: <Navigation className="h-6 w-6" />, label: "Covered routes", value: String(schoolRoutes.length) },
+            { icon: <Gauge className="h-6 w-6" />, label: "Average morning ETA", value: "8:25 AM" },
+          ].map((item) => (
+            <div key={item.label} className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-lg shadow-slate-900/5">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-yellow-100 text-yellow-700">{item.icon}</div>
+              <p className="text-3xl font-black text-slate-950">{item.value}</p>
+              <p className="mt-1 text-sm font-bold text-slate-500">{item.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="mx-auto max-w-7xl px-5 pb-10">
+        <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-lg shadow-slate-900/5">
+          <div className="mb-6 flex flex-col justify-between gap-3 md:flex-row md:items-end">
+            <div>
+              <p className="font-bold text-yellow-600">School route directory</p>
+              <h2 className="mt-1 text-3xl font-black text-slate-950">Buses, drivers, stops, and ETA</h2>
+            </div>
+            <span className="rounded-full bg-slate-950 px-4 py-2 text-sm font-black text-yellow-300">Live-ready transport board</span>
+          </div>
+          <div className="grid gap-4 lg:grid-cols-3">
+            {schoolRoutes.map((route) => (
+              <div key={route.busNumber} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <h3 className="text-xl font-black text-slate-950">{route.name}</h3>
+                    <p className="mt-1 font-mono text-sm font-bold text-yellow-700">{route.busNumber}</p>
+                  </div>
+                  <span className="rounded-full bg-white px-3 py-1 text-xs font-black text-slate-700">{route.children} students</span>
+                </div>
+                <div className="mt-4 space-y-2 text-sm font-semibold text-slate-700">
+                  <p><Contact className="mr-2 inline h-4 w-4 text-yellow-700" />Driver: <b className="text-slate-950">{route.driver}</b></p>
+                  <p><Phone className="mr-2 inline h-4 w-4 text-yellow-700" />{route.phone}</p>
+                  <p><Clock className="mr-2 inline h-4 w-4 text-yellow-700" />School ETA: <b className="text-slate-950">{route.eta}</b></p>
+                  <p><RouteIcon className="mr-2 inline h-4 w-4 text-yellow-700" />{route.stops}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -526,10 +628,14 @@ function SchoolSection() {
               </select>
             </label>
             <div className="grid gap-3 rounded-2xl bg-slate-50 p-5 text-sm font-semibold text-slate-700 sm:grid-cols-2">
+              <span>School: <b className="text-slate-950">{schoolProfile.name}</b></span>
+              <span>Route: <b className="text-slate-950">{selectedChild.route}</b></span>
               <span>Pickup stop: <b className="text-slate-950">{selectedChild.pickupStop}</b></span>
               <span>Bus: <b className="text-slate-950">{selectedChild.busNumber}</b></span>
               <span>Scheduled pickup: <b className="text-slate-950">{selectedChild.pickupTime}</b></span>
               <span>School arrival: <b className="text-slate-950">{selectedChild.arrivalTime}</b></span>
+              <span>Driver: <b className="text-slate-950">{selectedChild.driver}</b></span>
+              <span>Helper: <b className="text-slate-950">{selectedChild.helper}</b></span>
             </div>
             <button onClick={sendPickupOtp} className="rounded-2xl bg-yellow-400 px-6 py-4 font-black text-slate-950 shadow-xl shadow-yellow-400/25 hover:bg-yellow-300">
               Mark Picked Up & Send OTP
@@ -573,7 +679,7 @@ function SchoolSection() {
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <h3 className="text-xl font-black text-slate-950">{child.name}</h3>
-                      <p className="mt-1 text-sm font-bold text-slate-500">{child.grade} · Parent: {child.parent}</p>
+                      <p className="mt-1 text-sm font-bold text-slate-500">{child.grade} · {schoolProfile.name} · Parent: {child.parent}</p>
                     </div>
                     <span className={`rounded-full px-3 py-1 text-xs font-black ${isOtpChild ? "bg-yellow-400 text-slate-950" : "bg-white text-slate-700"}`}>
                       {isOtpChild ? "On bus" : child.status}
@@ -581,6 +687,9 @@ function SchoolSection() {
                   </div>
                   <div className="mt-4 grid gap-3 text-sm font-semibold text-slate-700 sm:grid-cols-2">
                     <span>Bus number: <b className="text-slate-950">{child.busNumber}</b></span>
+                    <span>Route: <b className="text-slate-950">{child.route}</b></span>
+                    <span>Driver: <b className="text-slate-950">{child.driver}</b></span>
+                    <span>Vehicle: <b className="text-slate-950">{child.vehicle}</b></span>
                     <span>Pickup: <b className="text-slate-950">{child.pickupTime}</b></span>
                     <span>School arrival: <b className="text-slate-950">{child.arrivalTime}</b></span>
                     <span>Return arrival: <b className="text-slate-950">{child.returnTime}</b></span>
@@ -598,6 +707,25 @@ function SchoolSection() {
             {parentSearch && searchedChildren.length === 0 && (
               <div className="rounded-2xl bg-slate-50 p-6 text-center font-bold text-slate-500">No child found with this name.</div>
             )}
+          </div>
+        </div>
+      </section>
+      <section className="mx-auto max-w-7xl px-5 pb-20">
+        <div className="rounded-[2rem] bg-slate-950 p-6 text-white shadow-2xl shadow-slate-900/20">
+          <div className="mb-5 flex items-center gap-3">
+            <ClipboardCheck className="h-8 w-8 text-yellow-300" />
+            <div>
+              <p className="font-bold text-yellow-300">Daily safety checklist</p>
+              <h2 className="text-2xl font-black">Transport team verification before every trip</h2>
+            </div>
+          </div>
+          <div className="grid gap-3 md:grid-cols-4">
+            {["Driver ID verified", "Bus GPS active", "Parent OTP ready", "First-aid kit checked", "Helper assigned", "Route stops loaded", "Emergency contact active", "Attendance list synced"].map((item) => (
+              <div key={item} className="rounded-2xl bg-white/10 p-4 text-sm font-bold text-slate-100">
+                <CalendarDays className="mb-2 h-4 w-4 text-yellow-300" />
+                {item}
+              </div>
+            ))}
           </div>
         </div>
       </section>

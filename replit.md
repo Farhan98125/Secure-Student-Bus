@@ -35,9 +35,11 @@ The main website is a React-based prototype for a Smart Public Transport Trackin
 ## School Section Features
 
 - Navbar School Section button
-- School landing section explaining admin/parent flow
+- School landing section explaining admin/parent flow with school name, address, transport office, helpline, principal, and transport head
 - Visible admin pickup component that selects a child and sends a Rapido-style OTP pickup notification
 - Visible parent confirmation component where parents search by child name and see bus number, pickup time, arrival time, pickup location, drop location, and OTP status
+- Route directory showing school buses, drivers, phone numbers, stops, student count, and ETA
+- Daily safety checklist showing GPS, OTP, driver, route, helper, emergency contact, and attendance checks
 - Login with role selection (Admin or Parent)
 - Admin portal for bus/student management and pickup/dropoff tracking
 - Parent portal for children status and notifications
