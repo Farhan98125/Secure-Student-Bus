@@ -2,7 +2,7 @@
 
 ## Overview
 
-The main website is now a React-based prototype for a Smart Public Transport Tracking System for Small Cities. It has a Rapido-style landing page, route search, bus listings, and Leaflet-based simulated live tracking. A separate School Section is available from the navbar for school bus pickup/dropoff and parent notification features.
+The main website is a React-based prototype for a Smart Public Transport Tracking System for Small Cities. It has a Rapido-style landing page, route search, bus listings filtered by stop order, and Leaflet-based simulated live tracking. A separate School Section is available from the navbar for school bus pickup/dropoff, Rapido-style OTP pickup confirmation, and parent notification features.
 
 ## Stack
 
@@ -25,19 +25,23 @@ The main website is now a React-based prototype for a Smart Public Transport Tra
 - Home page with map-like background and centered route search
 - Inputs for From Location and To Location
 - Find Buses button with loading feedback
-- Bus List page showing bus cards with bus number, departure time, estimated arrival, duration, fare, and status
+- Bus List page showing all buses whose actual stop order contains the searched From stop before the To stop
+- Bus cards with bus number, departure time, estimated arrival, duration, fare, status, and stop count
 - Filters by bus number and time
-- Bus Details page with full route stops and estimated arrival time at each stop
+- Bus Details page with current live location, next stop, ETA, full route stops, and estimated arrival time at each stop
 - Leaflet map route path with moving bus marker updated every 2.5 seconds
 - UI concept note: “This system is designed to use passenger mobile GPS data for real-time tracking in low-infrastructure cities”
 
 ## School Section Features
 
 - Navbar School Section button
-- School bus section explaining admin/parent flow
+- School landing section explaining admin/parent flow
+- Visible admin pickup component that selects a child and sends a Rapido-style OTP pickup notification
+- Visible parent confirmation component where parents search by child name and see bus number, pickup time, arrival time, pickup location, drop location, and OTP status
 - Login with role selection (Admin or Parent)
 - Admin portal for bus/student management and pickup/dropoff tracking
 - Parent portal for children status and notifications
+- API pickup endpoint generates a 4-digit OTP in the saved parent notification message
 
 ## Test Accounts
 
@@ -47,8 +51,7 @@ The main website is now a React-based prototype for a Smart Public Transport Tra
 
 ## Key Commands
 
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
+- `pnpm --filter @workspace/db run push` — push DB schema changes in development
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
+- `pnpm --filter @workspace/security-ride run dev` — run SecurityTransit frontend locally

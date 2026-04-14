@@ -3,7 +3,7 @@ import { Switch, Route, Router as WouterRouter, Link, useLocation } from "wouter
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MapContainer, TileLayer, Polyline, CircleMarker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-import { ArrowRight, Bus, Clock, Contact, LocateFixed, MapPin, Route as RouteIcon, School, Search, ShieldCheck } from "lucide-react";
+import { ArrowRight, Bell, Bus, Clock, Contact, KeyRound, LocateFixed, MapPin, Route as RouteIcon, School, Search, ShieldCheck, UserCheck } from "lucide-react";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Login from "@/pages/login";
@@ -151,6 +151,48 @@ const buses: PublicBus[] = [
       { name: "Civil Lines", time: "11:52 AM", coordinates: [28.6769, 77.2257] },
       { name: "Kashmere Gate", time: "12:00 PM", coordinates: [28.6676, 77.2281] },
     ],
+  },
+];
+
+const schoolChildren = [
+  {
+    id: 1,
+    name: "Aarav Sharma",
+    grade: "5th",
+    parent: "Rahul Sharma",
+    busNumber: "BUS-101",
+    pickupStop: "Green Park",
+    dropStop: "School Gate A",
+    pickupTime: "7:30 AM",
+    arrivalTime: "8:10 AM",
+    returnTime: "2:15 PM",
+    status: "Waiting for pickup",
+  },
+  {
+    id: 2,
+    name: "Ananya Sharma",
+    grade: "3rd",
+    parent: "Rahul Sharma",
+    busNumber: "BUS-101",
+    pickupStop: "Green Park",
+    dropStop: "School Gate A",
+    pickupTime: "7:30 AM",
+    arrivalTime: "8:10 AM",
+    returnTime: "2:15 PM",
+    status: "Waiting for pickup",
+  },
+  {
+    id: 3,
+    name: "Vivaan Patel",
+    grade: "6th",
+    parent: "Priya Patel",
+    busNumber: "BUS-102",
+    pickupStop: "Dwarka Sec-21",
+    dropStop: "School Gate B",
+    pickupTime: "7:45 AM",
+    arrivalTime: "8:25 AM",
+    returnTime: "2:30 PM",
+    status: "Waiting for pickup",
   },
 ];
 
@@ -412,6 +454,31 @@ function BusDetails({ params }: { params: { busId: string } }) {
 }
 
 function SchoolSection() {
+  const [selectedChildId, setSelectedChildId] = useState(schoolChildren[0].id);
+  const [parentSearch, setParentSearch] = useState("");
+  const [otpEvent, setOtpEvent] = useState<{
+    childName: string;
+    otp: string;
+    place: string;
+    time: string;
+    busNumber: string;
+  } | null>(null);
+
+  const selectedChild = schoolChildren.find((child) => child.id === selectedChildId) || schoolChildren[0];
+  const searchedChildren = schoolChildren.filter((child) =>
+    child.name.toLowerCase().includes(parentSearch.toLowerCase()),
+  );
+
+  function sendPickupOtp() {
+    setOtpEvent({
+      childName: selectedChild.name,
+      otp: Math.floor(1000 + Math.random() * 9000).toString(),
+      place: selectedChild.pickupStop,
+      time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      busNumber: selectedChild.busNumber,
+    });
+  }
+
   return (
     <main className="min-h-screen bg-slate-50">
       <NavBar />
@@ -432,6 +499,105 @@ function SchoolSection() {
             <School className="mb-4 h-10 w-10 text-yellow-600" />
             <h2 className="text-2xl font-black text-slate-950">Admin control</h2>
             <p className="mt-3 leading-7 text-slate-600">Admins can manage students and buses, then notify parents when a child is picked up or left at the destination.</p>
+          </div>
+        </div>
+      </section>
+      <section className="mx-auto grid max-w-7xl gap-6 px-5 pb-16 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-lg shadow-slate-900/5">
+          <div className="mb-6 flex items-start justify-between gap-4">
+            <div>
+              <p className="font-bold text-yellow-600">Admin pickup component</p>
+              <h2 className="mt-1 text-3xl font-black text-slate-950">Send pickup OTP</h2>
+              <p className="mt-2 text-slate-600">When the driver picks a child, admin selects the child and sends a Rapido-style OTP notification to the parent.</p>
+            </div>
+            <KeyRound className="h-10 w-10 shrink-0 text-yellow-600" />
+          </div>
+          <div className="grid gap-4">
+            <label className="grid gap-2">
+              <span className="text-sm font-black text-slate-700">Select child</span>
+              <select
+                value={selectedChildId}
+                onChange={(event) => setSelectedChildId(Number(event.target.value))}
+                className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 font-bold text-slate-950 outline-none focus:border-yellow-400"
+              >
+                {schoolChildren.map((child) => (
+                  <option key={child.id} value={child.id}>{child.name} · {child.busNumber}</option>
+                ))}
+              </select>
+            </label>
+            <div className="grid gap-3 rounded-2xl bg-slate-50 p-5 text-sm font-semibold text-slate-700 sm:grid-cols-2">
+              <span>Pickup stop: <b className="text-slate-950">{selectedChild.pickupStop}</b></span>
+              <span>Bus: <b className="text-slate-950">{selectedChild.busNumber}</b></span>
+              <span>Scheduled pickup: <b className="text-slate-950">{selectedChild.pickupTime}</b></span>
+              <span>School arrival: <b className="text-slate-950">{selectedChild.arrivalTime}</b></span>
+            </div>
+            <button onClick={sendPickupOtp} className="rounded-2xl bg-yellow-400 px-6 py-4 font-black text-slate-950 shadow-xl shadow-yellow-400/25 hover:bg-yellow-300">
+              Mark Picked Up & Send OTP
+            </button>
+            {otpEvent && (
+              <div className="rounded-2xl border-2 border-yellow-300 bg-yellow-50 p-5">
+                <div className="flex items-center gap-3">
+                  <Bell className="h-6 w-6 text-yellow-700" />
+                  <h3 className="text-xl font-black text-slate-950">Parent message sent</h3>
+                </div>
+                <p className="mt-3 leading-7 text-slate-700">
+                  OTP <b className="text-slate-950">{otpEvent.otp}</b>: Your child <b>{otpEvent.childName}</b> is picked up by <b>{otpEvent.busNumber}</b> at <b>{otpEvent.time}</b> from <b>{otpEvent.place}</b>.
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+        <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-lg shadow-slate-900/5">
+          <div className="mb-6 flex items-start justify-between gap-4">
+            <div>
+              <p className="font-bold text-yellow-600">Parent confirmation component</p>
+              <h2 className="mt-1 text-3xl font-black text-slate-950">Search child status</h2>
+              <p className="mt-2 text-slate-600">Parent searches a child name and gets bus, pickup, arrival, and OTP confirmation information.</p>
+            </div>
+            <UserCheck className="h-10 w-10 shrink-0 text-yellow-600" />
+          </div>
+          <div className="relative mb-5">
+            <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+            <input
+              value={parentSearch}
+              onChange={(event) => setParentSearch(event.target.value)}
+              placeholder="Search child name"
+              className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-4 pl-12 pr-4 font-bold text-slate-950 outline-none focus:border-yellow-400"
+            />
+          </div>
+          <div className="space-y-4">
+            {(parentSearch ? searchedChildren : schoolChildren).map((child) => {
+              const isOtpChild = otpEvent?.childName === child.name;
+              return (
+                <div key={child.id} className={`rounded-2xl border p-5 ${isOtpChild ? "border-yellow-300 bg-yellow-50" : "border-slate-200 bg-slate-50"}`}>
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <h3 className="text-xl font-black text-slate-950">{child.name}</h3>
+                      <p className="mt-1 text-sm font-bold text-slate-500">{child.grade} · Parent: {child.parent}</p>
+                    </div>
+                    <span className={`rounded-full px-3 py-1 text-xs font-black ${isOtpChild ? "bg-yellow-400 text-slate-950" : "bg-white text-slate-700"}`}>
+                      {isOtpChild ? "On bus" : child.status}
+                    </span>
+                  </div>
+                  <div className="mt-4 grid gap-3 text-sm font-semibold text-slate-700 sm:grid-cols-2">
+                    <span>Bus number: <b className="text-slate-950">{child.busNumber}</b></span>
+                    <span>Pickup: <b className="text-slate-950">{child.pickupTime}</b></span>
+                    <span>School arrival: <b className="text-slate-950">{child.arrivalTime}</b></span>
+                    <span>Return arrival: <b className="text-slate-950">{child.returnTime}</b></span>
+                    <span>Pickup stop: <b className="text-slate-950">{child.pickupStop}</b></span>
+                    <span>Drop stop: <b className="text-slate-950">{child.dropStop}</b></span>
+                  </div>
+                  {isOtpChild && (
+                    <p className="mt-4 rounded-xl bg-white p-3 text-sm font-bold text-slate-800">
+                      OTP confirmation received: {otpEvent.otp} · Picked at {otpEvent.time} from {otpEvent.place}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+            {parentSearch && searchedChildren.length === 0 && (
+              <div className="rounded-2xl bg-slate-50 p-6 text-center font-bold text-slate-500">No child found with this name.</div>
+            )}
           </div>
         </div>
       </section>
