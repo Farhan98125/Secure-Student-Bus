@@ -1,0 +1,47 @@
+SecurityTransit - VS Code Local Run Guide
+
+1. Open this folder in VS Code:
+   SecurityTransit-VSCode
+
+2. Install Node.js 24 or latest LTS, then install pnpm if needed:
+   npm install -g pnpm
+
+3. Install dependencies from the folder root:
+   pnpm install
+
+4. Create a local PostgreSQL database and set these environment variables.
+
+   macOS/Linux terminal:
+   export DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/securitytransit"
+   export SESSION_SECRET="change-this-secret"
+
+   Windows PowerShell:
+   $env:DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/securitytransit"
+   $env:SESSION_SECRET="change-this-secret"
+
+5. Push database tables:
+   pnpm --filter @workspace/db run push
+
+6. Start the API server in one terminal:
+
+   macOS/Linux:
+   PORT=8080 pnpm --filter @workspace/api-server run dev
+
+   Windows PowerShell:
+   $env:PORT=8080; pnpm --filter @workspace/api-server run dev
+
+7. Start the frontend in another terminal:
+
+   macOS/Linux:
+   PORT=5173 BASE_PATH=/ pnpm --filter @workspace/security-ride run dev
+
+   Windows PowerShell:
+   $env:PORT=5173; $env:BASE_PATH="/"; pnpm --filter @workspace/security-ride run dev
+
+8. Open the frontend URL shown by Vite, usually:
+   http://localhost:5173
+
+Test accounts after database seed/data is available:
+Admin: admin / admin123
+Parent 1: parent1 / parent123
+Parent 2: parent2 / parent123
